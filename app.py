@@ -73,7 +73,7 @@ def analyze_summary(text):
 
     client = Groq(api_key=st.secrets["GROQ_API_KEY"])
     response = client.chat.completions.create(
-        model="llama-3.1-8b-instant",
+        model="openai/gpt-oss-20b",
         messages=[
             {"role": "system", "content": "You are a professional text summarization assistant. Summarize only the information provided. Do not invent facts."},
             {"role": "user", "content": "Summarize the following text in two short sentences:\n\n" + text}
