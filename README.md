@@ -4,7 +4,9 @@ This is one of my GenAI projects built with Python, Hugging Face Transformers, G
 
 The idea is simple - take customer reviews and automatically find the sentiment, important names/places, and a short summary.
 
-**Live Demo:** Add your Streamlit link here after deployment
+**Live Demo:** https://sentiment-and-text-insights-app.streamlit.app/
+
+**GitHub Repository:** https://github.com/NITHINREDDYDIDDAKUNTLA/sentiment-and-text-insights-app
 
 ## What this app does
 
@@ -18,6 +20,7 @@ The idea is simple - take customer reviews and automatically find the sentiment,
 - You can also upload a CSV file with many reviews, it will analyze all of them and give you a new CSV to download
 - Added bar chart for sentiment distribution
 - Confidence score for sentiment and entities
+- Download analyzed results as CSV
 
 ## Tech Stack
 
@@ -32,13 +35,5 @@ The idea is simple - take customer reviews and automatically find the sentiment,
 ## How to run this project
 
 1. Clone the repo
-2. Install requirements: `pip install -r requirements.txt`
-3. Add your Groq API key in `.streamlit/secrets.toml`:
-   `GROQ_API_KEY = "your_api_key"`
-4. Run the app: `streamlit run app.py`
-
-## Note
-
-This project uses pretrained models for inference. It does not train models from scratch.
-
-Developed by Diddakuntla Nithin Reddy
+   ```bash
+   git clone https://github.com/NITHINREDDYDIDDAKUNTLA/sentiment-and-text-insights-app.git
