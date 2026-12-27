@@ -59,12 +59,21 @@ def analyze_ner(text, ner_analyzer):
     text = text[:1200]
     entities = ner_analyzer(text)
     extracted = []
+
     for entity in entities:
-        extracted.append({
-            "Entity": entity["word"],
-            "Category": entity["entity_group"],
-            "Confidence": round(float(entity["score"]) * 100, 2)
-        })
+        word = entity["word"]
+        category = entity["entity_group"]
+        confidence = round(float(entity["score"]) * 100, 2)
+
+        if word.startswith("##") and extracted:
+            extracted[-1]["Entity"] += word.replace("##", "", 1)
+        else:
+            extracted.append({
+                "Entity": word,
+                "Category": category,
+                "Confidence": confidence
+            })
+
     return extracted
 
 def analyze_summary(text):
@@ -100,14 +109,13 @@ try:
     sentiment_analyzer, ner_analyzer = load_models()
     models = (sentiment_analyzer, ner_analyzer)
     st.sidebar.success("All models loaded successfully!")
-    st.sidebar.markdown("""
-        ### Project Information
-        **Sentiment:** DistilBERT Multilingual
-        **NER:** BERT Base
-        **Summarization:** Groq LLM
-        ---
-        **Developed by:** Diddakuntla Nithin Reddy
-    """)
+    st.sidebar.markdown("### Project Information")
+    st.sidebar.write("**Sentiment:** DistilBERT Multilingual")
+    st.sidebar.write("**NER:** BERT Base")
+    st.sidebar.write("**Summarization:** Groq LLM")
+    st.sidebar.divider()
+    st.sidebar.write("**Developed by:**")
+    st.sidebar.write("Diddakuntla Nithin Reddy")
 except Exception as error:
     st.error(f"Model loading failed: {error}")
     st.stop()
